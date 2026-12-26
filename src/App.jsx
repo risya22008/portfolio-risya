@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { APPS, Plain } from "./os/apps.jsx";
 import Window from "./os/Window.jsx";
 import Wallpaper from "./os/Wallpaper.jsx";
+import Room from "./os/Room.jsx";
+import Guide from "./os/Guide.jsx";
 import { PROJECTS } from "./data.js";
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,11 +41,13 @@ function Clock() {
 
 export default function App() {
   const [phase, setPhase] = useState(calm() ? "ready" : "closed"), [wins, setWins] = useState([]), [full, setFull] = useState(false), [dark, setDark] = useState(false), [search, setSearch] = useState(false), [plain, setPlain] = useState(location.hash === "#read");
+  const [guide, setGuide] = useState(true), closeGuide = useCallback(() => setGuide(false), []);
   const area = useRef(), z = useRef(1), opened = useRef(false);
 
   const openApp = useCallback((id, e, arg) => {
     const a = APPS[id], el = area.current, W = el.offsetWidth, H = el.offsetHeight;
-    const w = Math.min(a.w, W - 24), h = Math.min(a.h, H - 100), src = e?.currentTarget?.getBoundingClientRect(), box = el.getBoundingClientRect(), k = box.width / W || 1;
+    const big = W > 700, w = Math.min(big ? a.w * 1.35 : a.w, W - (big ? 230 : 24)), h = Math.min(big ? a.h * 1.35 : a.h, H - (big ? 88 : 100)), // large windows, desktop icons stay visible
+       src = e?.currentTarget?.getBoundingClientRect(), box = el.getBoundingClientRect(), k = box.width / W || 1;
     setWins(list => {
       const old = list.find(x => x.id === id), top = ++z.current;
       if (old) return list.map(x => x.id === id ? { ...x, z: top, arg: arg || x.arg, closing: false } : x);
@@ -76,7 +80,7 @@ export default function App() {
     return () => { removeEventListener("keydown", key); removeEventListener("pointerdown", ripple); };
   }, [search, top]);
 
-  // The laptop leans toward the cursor while it is off the screen, so text stays sharp while reading.
+  // The monitor leans toward the cursor while it is off the screen, so text stays sharp while reading.
   const lean = e => {
     const room = e.currentTarget, x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5, reading = e.target.closest(".screen");
     room.style.setProperty("--mx", x.toFixed(3)); room.style.setProperty("--my", y.toFixed(3));
@@ -85,7 +89,7 @@ export default function App() {
 
   if (plain) return <Plain back={() => { history.replaceState(null, "", location.pathname); setPlain(false); }} />;
   return <div className={`room ${phase}${full ? " full" : ""}${dark ? " dark" : ""}`} onPointerMove={lean}>
-    <div className="glow" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ "--i": i }} />)}</div>
+    <Room />
     <div className="laptop">
       <div className="lid">
         <span className="cam" aria-hidden="true" />
@@ -97,6 +101,7 @@ export default function App() {
             <button onClick={() => setDark(d => !d)}>{dark ? "Light" : "Dark"}</button>
             <button className="zoom" onClick={() => setFull(f => !f)}>{full ? "Zoom out" : "Zoom in"}</button>
             <button onClick={() => setPlain(true)}>Plain view</button>
+            <button onClick={() => setGuide(true)} aria-label="How to use">?</button>
             <Clock />
           </div>
           <div className="desk" ref={area}>
@@ -111,9 +116,11 @@ export default function App() {
             <nav className="dock" aria-label="Apps">{Object.entries(APPS).map(([id, a]) => <button key={id} onClick={e => openApp(id, e)} className={wins.some(w => w.id === id) ? "open" : ""}><span style={{ "--c": a.c }}>{a.icon}</span><em>{a.name}</em></button>)}</nav>
             {search && <Search openApp={openApp} close={() => setSearch(false)} />}
           </div>
+          {guide && phase === "ready" && <Guide close={closeGuide} />}
           <div className="boot" aria-hidden="true"><b>RA</b><i /></div>
         </div>
       </div>
+      <div className="stand" aria-hidden="true" />
       <Deck />
       <div className="shadow" />
     </div>

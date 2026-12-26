@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PROJECTS, ROLES, SKILLS, CERTS, EMAIL, LINKS } from "../data.js";
-import photo from "../risya.png";
+import Portrait from "./Portrait.jsx";
+import Journey from "./Journey.jsx";
 
 export const Ext = ({ href, children, ...p }) => <a href={href} target="_blank" rel="noopener" {...p}>{children}</a>;
 const drive = id => `https://drive.google.com/file/d/${id}/view`;
@@ -22,14 +23,14 @@ function Count({ to, dec = 0 }) {
 
 function About({ openApp }) {
   return <div className="about stagger">
-    <div className="me" {...delay(0)}><div><img src={photo} alt="Risya Annisa' Chairyah" /></div></div>
+    <div className="me" {...delay(0)}><div><Portrait label="Portrait of Risya Annisa' Chairyah, drawn with K-Means clusters" /></div></div>
     <div {...delay(1)}>
       <h2>Risya Annisa’ Chairyah</h2>
       <p className="status"><i />Data Analyst Intern at Privy</p>
       <p>Informatics Engineering graduate from Universitas Padjadjaran. I like working on the whole path: collecting and cleaning data, modelling it, and building the backend that puts the result in front of people.</p>
       <p className="row"><button className="btn" onClick={e => openApp("projects", e)}>View projects</button><button className="btn line" onClick={e => openApp("experience", e)}>Experience</button><a className="btn line" href={LINKS.cv} download>Download CV</a></p>
     </div>
-    <dl className="nums" {...delay(2)}><div><dd><Count to={3.74} dec={2} /></dd><dt>GPA, Unpad, Aug 2022 to Aug 2026</dt></div><div><dd>1 of <Count to={4636} /></dd><dt>Selected for Bangkit 2024 from over 45,000 applicants</dt></div><div><dd>Gold medal</dd><dt>Mathematics, Pekan Raya Kompetisi Sains Nasional 2023</dt></div></dl>
+    <dl className="nums" {...delay(2)}><div><dd>GPA <Count to={3.74} dec={2} /></dd><dt>Informatics Engineering, Universitas Padjadjaran<br />Aug 2022 to Aug 2026</dt></div><div><dd>1 of <Count to={4636} /></dd><dt>Selected for Bangkit 2024 from over 45,000 applicants</dt></div><div><dd>Gold medal</dd><dt>Mathematics, Pekan Raya Kompetisi Sains Nasional 2023</dt></div></dl>
     <div className="marquee" aria-hidden="true" {...delay(3)}><div>{[0, 1].map(k => <span key={k}>{ALL_SKILLS.map(s => <b key={s}>{s}</b>)}</span>)}</div></div>
   </div>;
 }
@@ -61,19 +62,6 @@ function Dots() {
   const group = (n, bad, cls) => <svg viewBox="0 0 440 210" aria-hidden="true">{Array.from({ length: n }, (_, i) => <circle key={i} style={{ animationDelay: (i % 22 + Math.floor(i / 22)) * 22 + "ms" }} cx={(i % 22) * 20 + 10} cy={Math.floor(i / 22) * 16 + 8} r={i < bad ? 7 : 5.5} className={i < bad ? cls : ""} />)}</svg>;
   return <figure className="dots"><figcaption><b>568 test images, 11 mistakes.</b> One dot is one image.</figcaption>
     <div><div><h4>Healthy: 5 false alarms in 286</h4>{group(286, 5, "fp")}</div><div><h4>Retinopathy: 6 missed in 282</h4>{group(282, 6, "fn")}</div></div></figure>;
-}
-
-function Experience() {
-  const [i, set] = useState(0), r = ROLES[i];
-  return <div className="split">
-    <ol className="timeline stagger">{ROLES.map((x, n) => <li key={x.id} {...delay(n)}><button aria-pressed={n === i} onClick={() => set(n)}><i>{x.logo ? <img src={`./logos/${x.logo}`} alt="" /> : "U"}</i><small>{x.big} {x.year}</small><b>{x.title}</b><span>{x.org}</span></button></li>)}</ol>
-    <article className="slide" key={r.id} aria-live="polite">
-      {r.logo && <img className="logo" src={`./logos/${r.logo}`} alt="" />}
-      <h2>{r.title}</h2><p className="role">{r.org}</p><p>{r.period}</p>
-      <ul className="ticks">{r.points.map(t => <li key={t}>{t}</li>)}</ul>
-      {r.cert && <p><Ext className="btn line" href={drive(r.cert)}>View certificate</Ext></p>}
-    </article>
-  </div>;
 }
 
 function Terminal({ openApp }) {
@@ -125,7 +113,7 @@ const I = d => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 export const APPS = {
   about: { name: "About", C: About, w: 760, h: 520, c: "#3350E0", icon: I("M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm-8 9c0-4.4 3.6-7 8-7s8 2.6 8 7z") },
   projects: { name: "Projects", C: Projects, w: 880, h: 580, c: "#1E8E62", icon: I("M3 5h6l2 2h10v12H3z") },
-  experience: { name: "Experience", C: Experience, w: 840, h: 540, c: "#D42E4E", icon: I("M9 3h6v3h6v14H3V6h6zm2 2v1h2V5z") },
+  experience: { name: "Experience", C: Journey, w: 860, h: 600, c: "#D42E4E", icon: I("M9 3h6v3h6v14H3V6h6zm2 2v1h2V5z") },
   skills: { name: "Terminal", C: Terminal, w: 720, h: 520, c: "#14204A", icon: I("M3 5l6 5-6 5v-3l2.500-2L3 8zM11 17h9v2h-9z") },
   certs: { name: "Certificates", C: Certificates, w: 800, h: 500, c: "#B4600F", icon: I("M12 2a7 7 0 0 1 4 12.7V22l-4-2.500L8 22v-7.3A7 7 0 0 1 12 2zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z") },
   mail: { name: "Contact", C: Mail, w: 640, h: 480, c: "#7445BF", icon: I("M3 5h18v2l-9 6-9-6zm0 5l9 6 9-6v9H3z") }
