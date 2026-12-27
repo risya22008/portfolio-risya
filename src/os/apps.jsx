@@ -26,7 +26,7 @@ function About({ openApp }) {
     <div className="me" {...delay(0)}><div><Portrait label="Portrait of Risya Annisa' Chairyah, drawn with K-Means clusters" /></div></div>
     <div {...delay(1)}>
       <h2>Risya Annisa’ Chairyah</h2>
-      <p className="status"><i />Data Analyst Intern at Privy</p>
+      <p className="status"><i />Data Analyst Intern at PT Privy Identitas Digital</p>
       <p>Informatics Engineering graduate from Universitas Padjadjaran. I like working on the whole path: collecting and cleaning data, modelling it, and building the backend that puts the result in front of people.</p>
       <p className="row"><button className="btn" onClick={e => openApp("projects", e)}>View projects</button><button className="btn line" onClick={e => openApp("experience", e)}>Experience</button><a className="btn line" href={LINKS.cv} download>Download CV</a></p>
     </div>
@@ -76,7 +76,7 @@ function Terminal({ openApp }) {
     const skill = ALL_SKILLS.find(s => s.toLowerCase() === (c === "skill" ? a : cmd.toLowerCase()));
     if (c === "help") out = ["skills            list everything", "<skill name>      projects that use it, e.g. python", "open <name>       open a project, e.g. open tanya", "whoami, experience, contact, clear"].map(t => ({ t }));
     else if (c === "skills") out = Object.entries(SKILLS).map(([g, l]) => ({ t: g.padEnd(22) + l.join(", ") }));
-    else if (c === "whoami") out = [{ t: "Risya Annisa' Chairyah, Data Analyst Intern at Privy." }];
+    else if (c === "whoami") out = [{ t: "Risya Annisa' Chairyah, Data Analyst Intern at PT Privy Identitas Digital." }];
     else if (skill) { const used = PROJECTS.filter(p => p.stack.includes(skill)); out = used.length ? [{ t: `${skill} is used in:` }, ...used.map(p => ({ t: "→ " + p.title, p: p.id }))] : [{ t: `${skill}: worked or trained with it, no project listed here.` }]; }
     else if (c === "open") { const p = PROJECTS.find(x => a && (x.title.toLowerCase().includes(a) || x.id === a)); if (p) openApp("projects", null, { id: p.id }); out = [{ t: p ? "Opening " + p.title : "No project by that name." }]; }
     else if (c === "experience" || c === "contact") { openApp(c === "contact" ? "mail" : c); out = [{ t: "Opening " + c }]; }
@@ -121,7 +121,7 @@ export const APPS = {
 
 /* The same content on one page, for quick reading */
 export const Plain = ({ back }) => <main className="plain">
-  <header><h1>Risya Annisa’ Chairyah</h1><p>Data Analyst Intern at Privy. Data, machine learning and backend.</p><p className="row"><a className="btn line" href={`mailto:${EMAIL}`}>{EMAIL}</a><Ext className="btn line" href={LINKS.linkedin}>LinkedIn</Ext><Ext className="btn line" href={LINKS.github}>GitHub</Ext><a className="btn line" href={LINKS.cv} download>Download CV</a><button className="btn" onClick={back}>Back to the laptop</button></p></header>
+  <header><h1>Risya Annisa’ Chairyah</h1><p>Data Analyst Intern at PT Privy Identitas Digital. Data, machine learning and backend.</p><p className="row"><a className="btn line" href={`mailto:${EMAIL}`}>{EMAIL}</a><Ext className="btn line" href={LINKS.linkedin}>LinkedIn</Ext><Ext className="btn line" href={LINKS.github}>GitHub</Ext><a className="btn line" href={LINKS.cv} download>Download CV</a><button className="btn" onClick={back}>Back to the laptop</button></p></header>
   <section><h2>Experience</h2>{ROLES.map(r => <article key={r.id}><div><h3>{r.title}</h3><p>{r.org}</p><p>{r.period}</p></div><ul className="ticks">{r.points.map(t => <li key={t}>{t}</li>)}</ul></article>)}</section>
   <section><h2>Projects</h2>{PROJECTS.map(p => <article key={p.id}><div><h3>{p.title}</h3><p>{p.stack.join(", ")}</p><p className="row"><Ext href={p.repo}>Code</Ext>{p.demo && <Ext href={p.demo}>Demo</Ext>}</p></div><div><p>{p.text}</p>{p.points.length > 0 && <ul className="ticks">{p.points.map(t => <li key={t}>{t}</li>)}</ul>}</div></article>)}</section>
   <section><h2>Skills</h2>{Object.entries(SKILLS).map(([g, l]) => <article key={g}><h3>{g}</h3><p>{l.join(", ")}</p></article>)}</section>

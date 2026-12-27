@@ -264,7 +264,7 @@ export const ROLES = [
   {
     "id": "privy",
     "title": "Data Analyst Intern",
-    "org": "Privy",
+    "org": "PT Privy Identitas Digital",
     "logo": "privy.jpg",
     "big": "Nov",
     "year": "2026",

@@ -107,7 +107,7 @@ export default function App() {
           <div className="desk" ref={area}>
             <Wallpaper />
             <div className="widgets">
-              <button className="widget hello" onClick={e => openApp("experience", e)}><small>Currently</small><b>Data Analyst Intern</b><span><img src="./logos/privy.jpg" alt="" />Privy, since Nov 2026</span></button>
+              <button className="widget hello" onClick={e => openApp("experience", e)}><small>Currently</small><b>Data Analyst Intern</b><span><img src="./logos/privy.jpg" alt="" />PT Privy Identitas Digital, since Nov 2026</span></button>
               <button className="widget score" onClick={e => openApp("projects", e, { id: "dr" })}><small>Featured project</small><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" /><circle cx="40" cy="40" r="32" pathLength="100" className="arc" /></svg><b>98.1%</b><span>Retina screening accuracy</span></button>
               <p className="motto">Data, models<br />and backends.</p>
             </div>
