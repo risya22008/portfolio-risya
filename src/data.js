@@ -402,6 +402,8 @@ export const SKILLS = {
 
 const c = id => "https://coursera.org/share/" + id, d = id => "https://drive.google.com/file/d/" + id + "/view";
 export const CERTS = {
+    "Awards": [
+      ["Gold medal, Mathematics, Pekan Raya Kompetisi Sains Nasional 2023", "./certificates/gold-medal-mathematics-prksn-2023.pdf"]],
     "Deep learning with TensorFlow": [
       ["DeepLearning.AI TensorFlow Developer", c("2b7421a3efa1a62b92f8101a1dfc973c")],
       ["Introduction to TensorFlow for AI, Machine Learning, and Deep Learning", c("6197b64804e8a65390fa4872dfe058f0")],
@@ -432,6 +434,7 @@ export const CERTS = {
       ["Using Python to Interact with the Operating System", c("34ddcf3856b6a3dbadfabec6fe7c8c4e")],
       ["Memulai Pemrograman dengan Python", d("1rzZehz63DVNw_6ksXdCAdDvvmv1F7rdY")]],
     "AI programmes": [
+      ["Telkom Athon Batch #10 x Digistar: AI Engineering (Dec 2025 to Apr 2026)", "./certificates/telkom-athon-ai-engineering-2026.pdf"],
       ["Generative AI for Everyone", c("68379d276ea79d100756fb613cb519ff")],
       ["AI Training, Generation Girl", d("1V10Fivxmu_9JFM8DWrZ2TLq-xSuaDok3")],
       ["Beyond the Hype: Using AI the Right Way, Telkom AI Space x Generation Girl", d("14255OWt3w4D34ZmjZb3W2sB4TbxzOBqB")],
